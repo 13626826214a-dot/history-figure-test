@@ -873,5 +873,131 @@ function createReport(config) {
   continueTest(false);
 })();
 </script>
+
+
+<style id="enh-style">
+.enh{margin:18px 0;display:grid;gap:16px}
+.enh-card{border:1px solid var(--line,#ddd);border-radius:20px;padding:20px;background:var(--surface,#fff);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.enh h2{font-size:19px;margin:0 0 14px}
+.enh-hero{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line,#ddd);box-shadow:0 14px 36px rgba(0,0,0,.14)}
+.enh-hero img{width:100%;height:300px;object-fit:cover;display:block}
+.enh-hero-cap{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;color:#fff;background:linear-gradient(transparent,rgba(20,12,8,.78))}
+.enh-hero-cap b{font-size:30px;display:block;line-height:1.15}
+.enh-hero-cap span{opacity:.92;font-size:14px}
+.enh-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.enh-tag{padding:6px 12px;border-radius:999px;background:var(--accent,#e86);color:var(--button-text,#fff);font-size:13px;font-weight:700}
+.enh-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.enh-kpi{text-align:center;padding:14px 4px;border-radius:16px;background:var(--inset,rgba(0,0,0,.05))}
+.enh-kpi b{font-size:24px;display:block}
+.enh-kpi span{font-size:12px;color:var(--muted,#888)}
+.enh-donut{display:flex;align-items:center;gap:18px}
+.enh-donut svg{width:128px;height:128px;flex:none;transform:rotate(-90deg)}
+.enh-bar{margin:12px 0}
+.enh-bar-row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.enh-track{height:14px;border-radius:999px;background:var(--inset,rgba(0,0,0,.08));overflow:hidden}
+.enh-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent,#e86),#ffb35c)}
+.enh-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.enh-dim{border:1px solid var(--line,#ddd);border-radius:16px;padding:14px}
+.enh-dim b{font-size:15px}.enh-dim .n{float:right;font-size:20px;font-weight:800;color:var(--accent,#e86)}
+.enh-dim p{font-size:13px;line-height:1.65;color:var(--muted,#666);margin:8px 0 0}
+.enh-scene{padding:14px 0;border-top:1px dashed var(--line,#ddd)}
+.enh-scene:first-of-type{border-top:none}
+.enh-scene b{display:block;margin-bottom:5px}
+.enh-scene p,.enh-deep p{font-size:14.5px;line-height:1.8;margin:0;color:var(--text,#333)}
+.enh-plan{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.enh-plan li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.6}
+.enh-plan i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent,#e86);color:var(--button-text,#fff);font-style:normal;font-weight:800;display:grid;place-items:center;font-size:13px}
+@media(max-width:520px){.enh-kpis{grid-template-columns:repeat(2,1fr)}.enh-grid{grid-template-columns:1fr}.enh-hero img{height:240px}}
+</style>
+<script>
+/*ENHANCED-RESULT-V2*/
+(function(){
+const DATA={"kind": "人物画像", "dimensions": [{"id": "ambition", "label": "雄心", "low": "随遇而安", "high": "志在天下"}, {"id": "strategy", "label": "谋略", "low": "直来直去", "high": "运筹帷幄"}, {"id": "romance", "label": "浪漫", "low": "务实派", "high": "诗意人生"}, {"id": "loyalty", "label": "忠义", "low": "先顾自己", "high": "义字当头"}, {"id": "freedom", "label": "自由", "low": "守规矩", "high": "不羁放纵"}, {"id": "talent", "label": "才情", "low": "实干家", "high": "文采飞扬"}], "results": [{"id": "qin", "title": "秦始皇型", "descriptor": "横扫六合，唯我独尊", "quote": "朕即天下", "summary": "你目标感极强，做事要么不做、要么做到极致，天然的领袖气场。你的执行力和野心能把不可能变成版图，只是别忘了身边人的感受。", "profile": {"ambition": 100, "strategy": 80, "romance": 10, "loyalty": 30, "freedom": 20, "talent": 40}}, {"id": "wu", "title": "武则天型", "descriptor": "逆天改命，步步为营", "quote": "我命由我不由天", "summary": "你聪明、隐忍、懂人心，越是被低估越能翻盘。你擅长在规则里找到自己的路，耐心和手腕都是顶配。", "profile": {"ambition": 95, "strategy": 100, "romance": 20, "loyalty": 30, "freedom": 50, "talent": 70}}, {"id": "libai", "title": "李白型", "descriptor": "诗仙下凡，浪漫至死", "quote": "天生我材必有用", "summary": "你才华横溢、不拘一格，灵感说来就来，人生信条是快乐和自由。规矩困不住你，你的魅力在于那份少年气。", "profile": {"ambition": 50, "strategy": 20, "romance": 100, "loyalty": 50, "freedom": 100, "talent": 100}}, {"id": "dufu", "title": "杜甫型", "descriptor": "忧国忧民，诗史留名", "quote": "安得广厦千万间", "summary": "你共情力强、心怀天下，见不得人间疾苦。你的文字和行动都带着温度，是朋友眼里最可靠、最有良心的人。", "profile": {"ambition": 40, "strategy": 40, "romance": 60, "loyalty": 100, "freedom": 30, "talent": 90}}, {"id": "zhuge", "title": "诸葛亮型", "descriptor": "运筹帷幄，鞠躬尽瘁", "quote": "鞠躬尽瘁，死而后已", "summary": "你谋略过人、责任感爆棚，凡事都想安排得明明白白。团队有你就像有了定海神针，只是别把自己累垮。", "profile": {"ambition": 60, "strategy": 100, "romance": 30, "loyalty": 100, "freedom": 20, "talent": 85}}, {"id": "caocao", "title": "曹操型", "descriptor": "枭雄本色，唯才是举", "quote": "宁教我负天下人", "summary": "你务实、果断、看人极准，不被虚名绑架。你的格局和手腕让你总能笑到最后，争议也挡不住你的成就。", "profile": {"ambition": 100, "strategy": 95, "romance": 50, "loyalty": 20, "freedom": 60, "talent": 80}}, {"id": "sushi", "title": "苏轼型", "descriptor": "一蓑烟雨任平生", "quote": "人间有味是清欢", "summary": "你豁达乐观，再难的日子也能过出滋味：会吃、会写、会自嘲。你的治愈力是天赋，和你做朋友是福气。", "profile": {"ambition": 40, "strategy": 50, "romance": 95, "loyalty": 70, "freedom": 90, "talent": 100}}, {"id": "mulan", "title": "花木兰型", "descriptor": "巾帼英雄，孝义双全", "quote": "万里赴戎机", "summary": "你勇敢担当，关键时刻站得出来，柔软和坚韧在你身上并存。你不爱张扬，但做的事件件硬气。", "profile": {"ambition": 60, "strategy": 60, "romance": 40, "loyalty": 100, "freedom": 60, "talent": 50}}, {"id": "taoyuanming", "title": "陶渊明型", "descriptor": "归园田居，自得其乐", "quote": "采菊东篱下", "summary": "你向往简单自由的生活，不为五斗米折腰。你的清醒是稀缺品：知道自己要什么，也敢放弃不要的。", "profile": {"ambition": 10, "strategy": 30, "romance": 90, "loyalty": 60, "freedom": 100, "talent": 80}}, {"id": "yuefei", "title": "岳飞型", "descriptor": "精忠报国，铁骨铮铮", "quote": "三十功名尘与土", "summary": "你忠诚、热血、原则性强，答应的事拼命也要做到。你的可靠让人安心，只是要学会保护自己。", "profile": {"ambition": 70, "strategy": 70, "romance": 30, "loyalty": 100, "freedom": 20, "talent": 60}}, {"id": "wangzhaojun", "title": "王昭君型", "descriptor": "大义担当，温柔有力", "quote": "愿为和平赴远方", "summary": "你温柔而有大局观，愿意为更大的事牺牲小我。你的美不只在外表，更在那份沉静的勇气。", "profile": {"ambition": 40, "strategy": 60, "romance": 80, "loyalty": 95, "freedom": 50, "talent": 70}}, {"id": "kangxi", "title": "康熙型", "descriptor": "少年天子，文武双全", "quote": "要做就做千古一帝", "summary": "你自律、好学、格局大，年纪轻轻就有超越同龄人的沉稳。你适合长期主义，时间会站在你这边。", "profile": {"ambition": 95, "strategy": 90, "romance": 40, "loyalty": 70, "freedom": 30, "talent": 85}}], "interp": {"ambition": ["随遇而安，不强求功名，日子舒服更重要。", "有目标但不偏执，机会来了会抓住。", "志向远大，要做就想做到极致、留名青史。"], "strategy": ["直来直去，不爱绕弯子算计。", "会想一步看两步，关键时刻有谋略。", "运筹帷幄，走一步看三步，天生军师。"], "romance": ["务实派，先把日子过好再谈诗意。", "心里有诗和远方，也能落地生活。", "浪漫至上，人生要有画面感和仪式感。"], "loyalty": ["先顾好自己，边界感清楚。", "重情义，但不会盲目牺牲。", "义字当头，答应的事拼命也要做到。"], "freedom": ["守规矩、重秩序，稳定让你安心。", "规矩之内找自由，懂得变通。", "不羁放纵，谁也别想把你框住。"], "talent": ["实干家，靠行动和结果说话。", "有才情，表达和审美都不错。", "文采飞扬，灵感和金句信手拈来。"]}, "scenes": [["身处乱世", "你会招兵买马、隐居山林还是投靠明主？你的选择暴露了雄心与自由的排序。"], ["功成名就之后", "继续开疆、整顿朝纲还是功成身退？这决定你的人生是扩张型、治理型还是归隐型。"], ["被误解时", "清者自清、摆事实还是写诗抒发？你的应对方式就是你的人物底色。"]], "plan": ["写下你今年最想成的一件事", "给目标拆出第一步并完成", "读一本你这类人物的传记", "向一个佩服的人请教一次", "留一段独处时间想清楚方向", "做一件留得下痕迹的作品", "复盘：你的光芒用对地方了吗"]};const ART_SRC=(document.getElementById('cover-artwork')||{}).src||'';
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function enhance(){
+ const titleEl=document.querySelector('.report-title');
+ if(!titleEl||document.querySelector('.enh'))return;
+ const title=titleEl.textContent.trim();
+ const result=DATA.results.find(r=>r.title===title)||DATA.results[0];
+ const scores={};
+ document.querySelectorAll('.axis').forEach(a=>{
+   const label=a.querySelector('strong')?.textContent.trim();
+   const m=a.textContent.match(/(\d+)\s*\/\s*100/);
+   const dim=DATA.dimensions.find(d=>d.label===label);
+   if(dim&&m)scores[dim.id]=+m[1];
+ });
+ if(!Object.keys(scores).length)Object.assign(scores,result.profile);
+ const dims=DATA.dimensions.map(d=>({...d,score:scores[d.id]??result.profile[d.id]??0})).sort((a,b)=>b.score-a.score);
+ const top=dims[0],second=dims[1],low=dims[dims.length-1];
+ const avg=Math.round(dims.reduce((s,d)=>s+d.score,0)/dims.length);
+ const sim=r=>Math.max(0,Math.round(100-DATA.dimensions.reduce((s,d)=>s+Math.abs((scores[d.id]??0)-r.profile[d.id]),0)/DATA.dimensions.length));
+ const match=sim(result);
+ const others=DATA.results.filter(r=>r.id!==result.id).map(r=>({r,s:sim(r)})).sort((a,b)=>b.s-a.s).slice(0,3);
+ const wrap=el('div','enh');
+ // hero image
+ if(ART_SRC){
+   const hero=el('div','enh-hero');
+   const img=el('img');img.src=ART_SRC;img.alt=result.title;
+   const cap=el('div','enh-hero-cap','<b>'+esc(result.title)+'</b><span>'+esc(result.descriptor)+' · 「'+esc(result.quote)+'」</span>');
+   hero.append(img,cap);wrap.append(hero);
+ }
+ // KPI + donut
+ const C=2*Math.PI*52,off=C*(1-match/100);
+ const dash=el('section','enh-card');
+ dash.innerHTML='<h2>📊 你的'+DATA.kind+'数据总览</h2>'
+  +'<div class="enh-donut"><svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="52" fill="none" stroke="rgba(128,128,128,.18)" stroke-width="14"/>'
+  +'<circle cx="64" cy="64" r="52" fill="none" stroke="var(--accent,#e86)" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'"/></svg>'
+  +'<div><b style="font-size:34px">'+match+'%</b><div>与「'+esc(result.title)+'」画像匹配度</div>'
+  +'<div class="enh-tags"><span class="enh-tag">'+esc(top.label)+' '+top.score+'</span><span class="enh-tag">'+esc(second.label)+' '+second.score+'</span><span class="enh-tag">'+esc(result.descriptor)+'</span></div></div></div>'
+  +'<div class="enh-kpis" style="margin-top:16px">'
+  +'<div class="enh-kpi"><b>'+match+'%</b><span>画像匹配度</span></div>'
+  +'<div class="enh-kpi"><b>'+top.score+'</b><span>最高 · '+esc(top.label)+'</span></div>'
+  +'<div class="enh-kpi"><b>'+avg+'</b><span>维度平均分</span></div>'
+  +'<div class="enh-kpi"><b>'+(top.score-low.score)+'</b><span>维度落差</span></div></div>';
+ wrap.append(dash);
+ // sorted bars
+ const bars=el('section','enh-card','<h2>📈 维度排行榜（从高到低）</h2>');
+ dims.forEach((d,i)=>{
+   bars.append(el('div','enh-bar','<div class="enh-bar-row"><span>'+(i+1)+'. '+esc(d.label)+' <small>'+esc(d.low)+' → '+esc(d.high)+'</small></span><b>'+d.score+'</b></div><div class="enh-track"><div class="enh-fill" style="width:'+d.score+'%"></div></div>'));
+ });
+ wrap.append(bars);
+ // dimension cards
+ const grid=el('section','enh-card','<h2>🧭 逐维度深度解读</h2>');
+ const g=el('div','enh-grid');
+ dims.forEach(d=>{
+   const band=d.score>=67?2:d.score>=34?1:0;
+   const txt=(DATA.interp[d.id]||[])[band]||'';
+   g.append(el('div','enh-dim','<b>'+esc(d.label)+'</b><span class="n">'+d.score+'</span><div class="enh-track" style="margin-top:10px"><div class="enh-fill" style="width:'+d.score+'%"></div></div><p>'+esc(txt)+'</p>'));
+ });
+ grid.append(g);wrap.append(grid);
+ // deep detail
+ const deep=el('section','enh-card enh-deep','<h2>🔍 深度解读：'+esc(result.title)+'</h2>'
+  +'<p>'+esc(result.summary)+'</p>'
+  +'<p style="margin-top:12px">你的画像里最突出的是<b>'+esc(top.label)+'（'+top.score+'分）</b>和<b>'+esc(second.label)+'（'+second.score+'分）</b>，这决定了你给人的第一印象；相对低调的是<b>'+esc(low.label)+'（'+low.score+'分）</b>，它不是缺点，而是你容易忽略、补上后提升最明显的一块。维度落差 '+(top.score-low.score)+' 分，说明你的风格鲜明、不容易被替代，扬长避短比全面补课更适合你。</p>');
+ wrap.append(deep);
+ // scenes
+ const scenes=el('section','enh-card','<h2>🎬 三个典型场景</h2>');
+ DATA.scenes.forEach(s=>scenes.append(el('div','enh-scene','<b>'+esc(s[0])+'</b><p>'+esc(s[1])+'</p>')));
+ wrap.append(scenes);
+ // second face
+ const secondFace=el('section','enh-card','<h2>🪞 你的第二面（接近的其他结果）</h2>');
+ others.forEach(o=>{
+   secondFace.append(el('div','enh-bar','<div class="enh-bar-row"><span>'+esc(o.r.title)+' <small>'+esc(o.r.descriptor)+'</small></span><b>'+o.s+'%</b></div><div class="enh-track"><div class="enh-fill" style="width:'+o.s+'%"></div></div>'));
+ });
+ secondFace.append(el('p','','<small>接近度越高，说明你身上也藏着这一面的影子，状态不同时可能会切换。</small>'));
+ wrap.append(secondFace);
+ // plan
+ const plan=el('section','enh-card','<h2>🗓️ 7天行动计划</h2>');
+ const ul=el('ul','enh-plan');
+ DATA.plan.forEach((p,i)=>ul.append(el('li','','<i>'+(i+1)+'</i><span>'+esc(p)+'</span>')));
+ plan.append(ul);wrap.append(plan);
+ const chart=document.querySelector('.report-chart');
+ if(chart)chart.after(wrap);else titleEl.closest('.screen')?.append(wrap);
+}
+new MutationObserver(enhance).observe(document.body,{childList:true,subtree:true});
+enhance();
+})();
+</script>
 </body>
 </html>
